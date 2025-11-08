@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+grounded-rl/
+spatial_reasoning/
+visual_search/
+web_action/
+web_grounding/
+*.ipynb
+*.json
