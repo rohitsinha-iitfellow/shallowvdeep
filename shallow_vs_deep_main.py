@@ -91,8 +91,14 @@ if __name__ == "__main__":
         think_tags_text = extract_thinks(rec['assistant'])
         print(think_tags_text)
         # json_text = extract_json(bbox_and_content_extractor(think_tags_text))
-        json_text = bbox_and_content_extractor(think_tags_text)
-        val = json.loads(json_text)
+        # json_text = bbox_and_content_extractor(think_tags_text)
+        # val = json.loads(json_text)
+        val = {'some object which is not directly related to either the dog bed or the chair': [434,289,492,341],
+            'the box': [233, 212, 256, 234],
+            'the brown box': [233, 212, 256, 234],
+            'the dog bed': [1, 397, 136, 503],
+            'the fabric-upholstered modern high-back chair': [0, 172, 129, 301],
+            'the table area': [0, 164, 117, 301]}
         sdi_score = compute_sdi(val)
         rqs_scores = []
         mllm_resp_and_score = {}
@@ -104,6 +110,7 @@ if __name__ == "__main__":
             mllm_resp = mllm_resp_json
             mllm_score = mllm_resp['score']
             rslt = get_dino_from_img_crop_bbox(img_crop,txt)
+            print(rslt)
             if len(list(rslt.keys())) > 0:
                 key = list(rslt.keys())[0]
                 dino_score = rslt[key]['score'][0]
@@ -131,5 +138,6 @@ if __name__ == "__main__":
             'rci': rci,
             'dpsi': dpsi
         }
+        print(dino_score_dict)
         if idx >= 1:
             break

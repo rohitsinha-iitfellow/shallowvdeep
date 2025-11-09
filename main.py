@@ -34,6 +34,7 @@ DINO_CALLS_PER_SEC  = float(os.environ.get("DINO_CALLS_PER_SEC", "0"))
 
 # If you used an early-break during dev, set this >0 to cap processed records; 0 = all
 MAX_RECORDS         = int(os.environ.get("MAX_RECORDS", 2))
+_dino_lock = threading.Lock()
 
 SAVE_INTERVAL = 1
 SAVE_PATH = "iou_partial_results.json"
@@ -118,7 +119,10 @@ def call_mllm(img_pil, img_crop, txt) -> Dict[str, Any]:
 def call_dino(img_crop, txt) -> float:
     # Optional throttling
     dino_rate_limiter.acquire()
-    rslt = get_dino_from_img_crop_bbox(img_crop, txt)  # user-provided function
+    with _dino_lock:  # ensure one DINO call at a time if model isn't thread-safe
+        rslt = get_dino_from_img_crop_bbox(img_crop, txt)
+        # rslt = get_dino_from_img_crop_bbox(img_crop, txt)  # user-provided function
+        # print(rslt)
     if len(list(rslt.keys())) > 0:
         key = list(rslt.keys())[0]
         return float(rslt[key]['score'][0])
