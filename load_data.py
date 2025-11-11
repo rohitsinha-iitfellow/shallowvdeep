@@ -157,6 +157,10 @@ def extract_thinks(text):
     think_content = m.group(1).strip() if m else None
     return think_content
 
+def extract_answers(text):
+    m = re.search(r"<answer>(.*?)</answer>", text, flags=re.S)
+    think_content = m.group(1).strip() if m else None
+    return think_content
 
 # # Example usage: peek at the first 3 transformed items and build a small dict for iteration
 # _transformed_iter = (split_messages_by_role(rec, join=True) for rec in iter_reasoning_chains(DATA_PATH))

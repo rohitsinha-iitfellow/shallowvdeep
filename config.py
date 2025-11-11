@@ -1,7 +1,7 @@
 from openai import OpenAI
 
 vl_api_key = "EMPTY"
-vl_api_base = "http://localhost:8008/v1"
+vl_api_base = "http://localhost:8000/v1"
 VL_MODEL = "Qwen/Qwen2.5-VL-7B-Instruct"
 
 l_api_key = "EMPTY"
